@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Models\CompanySetting;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -19,6 +21,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        view()->composer('layouts.tabler', function ($view) {
+            $view->with('appCompany', CompanySetting::first());
+        });
     }
 }

@@ -1,17 +1,42 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.tabler')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
-                </div>
+@section('title', 'Dashboard')
+@section('page-title', 'Dashboard Operasional')
+@section('page-subtitle', 'Ringkasan aktivitas gudang, piutang pelanggan, dan utang pabrik.')
+
+@section('content')
+<div class="row row-deck row-cards">
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="subheader">Omset Hari Ini</div>
+                <div class="h1 mb-0 mt-2">Rp 0</div>
             </div>
         </div>
     </div>
-</x-app-layout>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="subheader">Piutang Pelanggan Aktif</div>
+                <div class="h1 mb-0 mt-2 text-warning">Rp 0</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="subheader">Utang Pabrik Aktif</div>
+                <div class="h1 mb-0 mt-2 text-danger">Rp 0</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-lg-3">
+        <div class="card">
+            <div class="card-body">
+                <div class="subheader">Komisi Cair Bulan Ini</div>
+                <div class="h1 mb-0 mt-2 text-success">Rp 0</div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection
